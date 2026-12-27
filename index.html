@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<body style="font-family: sans-serif; max-width: 600px; margin: 40px auto;">
+    <h2>AI Code Reviewer</h2>
+    <textarea id="codeInput" rows="6" style="width: 100%;"
+        placeholder="Paste your JS/Python code here..."></textarea><br><br>
+    <button onclick="reviewCode()" style="padding: 10px 20px; cursor: pointer;">Review Code</button>
+    <pre id="output" style="background: #f4f4f4; padding: 15px; white-space: pre-wrap; margin-top: 20px;"></pre>
+
+    <script>
+        async function reviewCode() {
+            const code = document.getElementById("codeInput").value;
+            const output = document.getElementById("output");
+            output.innerText = "AI is reviewing your code...";
+
+            const response = await fetch("http://127.0.0.1:8000/review", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ code: code, language: "JavaScript" })
+            });
+
+            const data = await response.json();
+            output.innerText = data.review;
+        }
+    </script>
+</body>
+
+</html>
